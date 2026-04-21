@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เกี่ยวกับเรา — Iberian Dream</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sand: #e8d5b7; --sand-light: #f5ede0; --sand-dark: #c4a882;
+      --terra: #b5651d; --terra-dark: #8b4513; --terra-light: #d4845a;
+      --cream: #fdf6ec; --warm-white: #fffbf5;
+      --bark: #3d2b1f; --bark-mid: #5c3d2e; --bark-soft: #8b6355;
+      --shadow-warm: rgba(61,43,31,0.12);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Sarabun', sans-serif; background: var(--warm-white); color: var(--bark); overflow-x: hidden; animation: fadeIn 0.5s ease both; }
+    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--sand-light); }
+    ::-webkit-scrollbar-thumb { background: var(--terra); border-radius: 10px; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 300; height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 3rem; background: rgba(253,246,236,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(196,168,130,0.3); transition: all 0.35s; }
+    nav.scrolled { background: rgba(253,246,236,0.98); box-shadow: 0 2px 24px rgba(61,43,31,0.08); }
+    .nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-style: italic; color: var(--bark); text-decoration: none; letter-spacing: 1px; }
+    .nav-brand span { color: var(--terra); }
+    .nav-links { display: flex; align-items: center; gap: 0.2rem; }
+    .nav-links a { text-decoration: none; color: var(--bark-soft); font-size: 0.83rem; font-weight: 500; padding: 0.45rem 1.1rem; border-radius: 50px; transition: all 0.22s; }
+    .nav-links a:hover { color: var(--terra); background: rgba(181,101,29,0.08); }
+    .nav-links a.active { color: var(--terra); background: rgba(181,101,29,0.1); font-weight: 600; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 6px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--bark); border-radius: 2px; transition: all 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu { display: none; position: fixed; top: 70px; left: 0; right: 0; z-index: 299; background: var(--cream); border-bottom: 1px solid rgba(196,168,130,0.3); padding: 1rem 2rem 1.5rem; flex-direction: column; gap: 0.2rem; box-shadow: 0 12px 40px rgba(61,43,31,0.1); }
+    .mobile-menu.open { display: flex; animation: slideDown 0.28s ease; }
+    @keyframes slideDown { from { opacity:0; transform:translateY(-10px); } to { opacity:1; transform:translateY(0); } }
+    .mobile-menu a { text-decoration: none; color: var(--bark-mid); font-size: 1rem; padding: 0.8rem 0.5rem; border-bottom: 1px solid rgba(196,168,130,0.2); transition: color 0.2s; }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a.active { color: var(--terra); font-weight: 600; }
+
+    /* HERO */
+    .page-hero {
+      padding: calc(70px + 5rem) 2rem 5rem;
+      background: linear-gradient(135deg, var(--bark) 0%, var(--bark-mid) 100%);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+      align-items: center; max-width: 100%; overflow: hidden; position: relative;
+    }
+    .page-hero::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 60px; background: var(--warm-white); clip-path: ellipse(55% 100% at 50% 100%); }
+    .hero-text .eyebrow { font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--terra-light); margin-bottom: 1rem; }
+    .hero-text h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem,4vw,3.5rem); color: var(--sand-light); font-weight: 300; line-height: 1.2; margin-bottom: 1.2rem; }
+    .hero-text h1 em { font-style: italic; color: var(--terra-light); }
+    .hero-text p { font-size: 0.95rem; color: rgba(232,213,183,0.6); line-height: 1.9; max-width: 400px; }
+    .hero-stats-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(232,213,183,0.15); border-radius: 20px; padding: 2.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .hs-item { text-align: center; }
+    .hs-item .n { font-family: 'Cormorant Garamond', serif; font-size: 3rem; color: var(--sand); font-weight: 600; line-height: 1; }
+    .hs-item .l { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(232,213,183,0.4); margin-top: 0.3rem; }
+
+    /* MEMBERS */
+    .members-section { padding: 6rem 2rem; background: var(--warm-white); }
+    .members-inner { max-width: 900px; margin: 0 auto; }
+    .sec-label { font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--terra); font-weight: 600; margin-bottom: 0.7rem; display: flex; align-items: center; gap: 0.8rem; }
+    .sec-label::after { content: ''; flex: 1; max-width: 40px; height: 1px; background: var(--terra); }
+    .sec-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem,3.5vw,2.8rem); color: var(--bark); font-weight: 400; margin-bottom: 3rem; }
+    .sec-title em { font-style: italic; color: var(--terra); }
+    .members-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .member-card {
+      background: var(--cream); border-radius: 16px; padding: 1.8rem 1.2rem 1.5rem;
+      text-align: center; border: 1px solid rgba(196,168,130,0.3);
+      transition: all 0.3s cubic-bezier(0.22,1,0.36,1);
+      position: relative; overflow: hidden;
+    }
+    .member-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--terra-light), var(--terra-dark)); transform: scaleX(0); transition: transform 0.3s; }
+    .member-card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px var(--shadow-warm); border-color: var(--sand-dark); }
+    .member-card:hover::before { transform: scaleX(1); }
+    .member-avatar { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, var(--bark-mid), var(--bark)); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--sand); font-weight: 600; margin: 0 auto 0.8rem; box-shadow: 0 4px 14px rgba(61,43,31,0.2); transition: transform 0.3s; }
+    .member-card:hover .member-avatar { transform: scale(1.1); }
+    .member-name { font-size: 0.92rem; font-weight: 600; color: var(--bark); line-height: 1.4; margin-bottom: 0.4rem; }
+    .member-num { display: inline-block; font-size: 0.72rem; color: var(--terra); font-weight: 700; background: rgba(181,101,29,0.1); border: 1px solid rgba(181,101,29,0.2); border-radius: 50px; padding: 0.18rem 0.7rem; letter-spacing: 0.5px; }
+
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .d1{transition-delay:0.08s} .d2{transition-delay:0.16s} .d3{transition-delay:0.24s}
+    .d4{transition-delay:0.32s} .d5{transition-delay:0.4s} .d6{transition-delay:0.48s}
+    .d7{transition-delay:0.56s} .d8{transition-delay:0.64s} .d9{transition-delay:0.72s}
+    footer { background: var(--bark); color: rgba(232,213,183,0.4); text-align: center; padding: 2rem; font-size: 0.82rem; }
+    footer strong { color: var(--terra-light); font-weight: 500; }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 1.2rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .page-hero { grid-template-columns: 1fr; gap: 2.5rem; padding: calc(70px + 3rem) 1.5rem 4rem; }
+      .members-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .members-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+<nav id="mainNav">
+  <a class="nav-brand" href="index.html">Iberian <span>Dream</span></a>
+  <div class="nav-links">
+    <a href="index.html">ไฮไลต์</a>
+    <a href="itinerary.html">โปรแกรมทัวร์</a>
+    <a href="poster.html">โปสเตอร์</a>
+    <a href="about.html" class="active">เกี่ยวกับเรา</a>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="เมนู"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="closeMobileMenu()">ไฮไลต์</a>
+  <a href="itinerary.html" onclick="closeMobileMenu()">โปรแกรมทัวร์</a>
+  <a href="poster.html" onclick="closeMobileMenu()">โปสเตอร์</a>
+  <a href="about.html" class="active" onclick="closeMobileMenu()">เกี่ยวกับเรา</a>
+</div>
+
+<div class="page-hero">
+  <div class="hero-text">
+    <p class="eyebrow">The Team</p>
+    <h1>Soulscape<br><em>Explorer</em></h1>
+    <p>กลุ่มนักเดินทางที่รักในศิลปะ ประวัติศาสตร์ และวัฒนธรรม พร้อมออกสำรวจดินแดนอิเบเรียนในทริป Iberian Dream 2026</p>
+  </div>
+  <div class="hero-stats-box">
+    <div class="hs-item"><div class="n">9</div><div class="l">สมาชิก</div></div>
+    <div class="hs-item"><div class="n">12</div><div class="l">วัน</div></div>
+    <div class="hs-item"><div class="n">6</div><div class="l">เมือง</div></div>
+    <div class="hs-item"><div class="n">2</div><div class="l">ประเทศ</div></div>
+  </div>
+</div>
+
+<section class="members-section">
+  <div class="members-inner">
+    <p class="sec-label reveal">Our Crew</p>
+    <h2 class="sec-title reveal">สมาชิก<em>ทริป</em></h2>
+    <div class="members-grid">
+      <div class="member-card reveal d1">
+        <div class="member-avatar">ก</div>
+        <div class="member-name">กมลชนก เพชรพรหม</div>
+        <span class="member-num">เลขที่ 15</span>
+      </div>
+      <div class="member-card reveal d2">
+        <div class="member-avatar">ณ</div>
+        <div class="member-name">ณัฏฐพิชชา จันทร์คงช่วย</div>
+        <span class="member-num">เลขที่ 18</span>
+      </div>
+      <div class="member-card reveal d3">
+        <div class="member-avatar">ก</div>
+        <div class="member-name">กฤตณัฐ แก้วมณี</div>
+        <span class="member-num">เลขที่ 21</span>
+      </div>
+      <div class="member-card reveal d4">
+        <div class="member-avatar">แ</div>
+        <div class="member-name">แพรวา อินทร์ชู</div>
+        <span class="member-num">เลขที่ 23</span>
+      </div>
+      <div class="member-card reveal d5">
+        <div class="member-avatar">ด</div>
+        <div class="member-name">ดวงมณี มะลิกา</div>
+        <span class="member-num">เลขที่ 26</span>
+      </div>
+      <div class="member-card reveal d6">
+        <div class="member-avatar">ณ</div>
+        <div class="member-name">ณัฐนนท์ เขื่อนคำ</div>
+        <span class="member-num">เลขที่ 34</span>
+      </div>
+      <div class="member-card reveal d7">
+        <div class="member-avatar">เ</div>
+        <div class="member-name">เอมิกา เขนยงาม</div>
+        <span class="member-num">เลขที่ 42</span>
+      </div>
+      <div class="member-card reveal d8">
+        <div class="member-avatar">ม</div>
+        <div class="member-name">มงคลทิพย์ วิเศษ</div>
+        <span class="member-num">เลขที่ 53</span>
+      </div>
+      <div class="member-card reveal d9">
+        <div class="member-avatar">ม</div>
+        <div class="member-name">มานิดา พันธ์ดี</div>
+        <span class="member-num">เลขที่ 97</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>&copy; 2026 <strong>Iberian Dream</strong> Tour &nbsp;·&nbsp; Soulscape Explorer &nbsp;·&nbsp; All rights reserved.</footer>
+
+<script>
+var nav = document.getElementById('mainNav');
+window.addEventListener('scroll', function() { nav.classList.toggle('scrolled', window.scrollY > 40); });
+function toggleMenu() { var m=document.getElementById('mobileMenu'),b=document.getElementById('hamburger'); m.classList.toggle('open'); b.classList.toggle('open'); }
+function closeMobileMenu() { document.getElementById('mobileMenu').classList.remove('open'); document.getElementById('hamburger').classList.remove('open'); }
+document.addEventListener('click', function(e) { var m=document.getElementById('mobileMenu'),b=document.getElementById('hamburger'); if(!m.contains(e.target)&&!b.contains(e.target)){m.classList.remove('open');b.classList.remove('open');} });
+var obs = new IntersectionObserver(function(entries) { entries.forEach(function(e) { if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);} }); }, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+</script>
+</body>
+</html>

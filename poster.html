@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>โปสเตอร์ทริป — Iberian Dream</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sand: #e8d5b7; --sand-light: #f5ede0; --sand-dark: #c4a882;
+      --terra: #b5651d; --terra-dark: #8b4513; --terra-light: #d4845a;
+      --cream: #fdf6ec; --warm-white: #fffbf5;
+      --bark: #3d2b1f; --bark-mid: #5c3d2e; --bark-soft: #8b6355;
+      --shadow-warm: rgba(61,43,31,0.12);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Sarabun', sans-serif; background: var(--bark); color: var(--sand-light); overflow-x: hidden; animation: fadeIn 0.5s ease both; }
+    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bark-mid); }
+    ::-webkit-scrollbar-thumb { background: var(--terra); border-radius: 10px; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 300; height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 3rem; background: rgba(253,246,236,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(196,168,130,0.3); transition: all 0.35s; }
+    nav.scrolled { background: rgba(253,246,236,0.98); box-shadow: 0 2px 24px rgba(61,43,31,0.08); }
+    .nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-style: italic; color: var(--bark); text-decoration: none; letter-spacing: 1px; }
+    .nav-brand span { color: var(--terra); }
+    .nav-links { display: flex; align-items: center; gap: 0.2rem; }
+    .nav-links a { text-decoration: none; color: var(--bark-soft); font-size: 0.83rem; font-weight: 500; padding: 0.45rem 1.1rem; border-radius: 50px; transition: all 0.22s; }
+    .nav-links a:hover { color: var(--terra); background: rgba(181,101,29,0.08); }
+    .nav-links a.active { color: var(--terra); background: rgba(181,101,29,0.1); font-weight: 600; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 6px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--bark); border-radius: 2px; transition: all 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu { display: none; position: fixed; top: 70px; left: 0; right: 0; z-index: 299; background: var(--cream); border-bottom: 1px solid rgba(196,168,130,0.3); padding: 1rem 2rem 1.5rem; flex-direction: column; gap: 0.2rem; box-shadow: 0 12px 40px rgba(61,43,31,0.1); }
+    .mobile-menu.open { display: flex; animation: slideDown 0.28s ease; }
+    @keyframes slideDown { from { opacity:0; transform:translateY(-10px); } to { opacity:1; transform:translateY(0); } }
+    .mobile-menu a { text-decoration: none; color: var(--bark-mid); font-size: 1rem; padding: 0.8rem 0.5rem; border-bottom: 1px solid rgba(196,168,130,0.2); transition: color 0.2s; }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a.active { color: var(--terra); font-weight: 600; }
+
+    /* PAGE HERO */
+    .page-hero { padding: calc(70px + 4rem) 2rem 4rem; text-align: center; position: relative; }
+    .page-hero .eyebrow { font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--terra-light); margin-bottom: 0.8rem; }
+    .page-hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem,4vw,3.2rem); font-weight: 300; color: var(--sand-light); }
+    .page-hero h1 em { font-style: italic; color: var(--sand-dark); }
+    .page-hero p { font-size: 0.9rem; color: rgba(232,213,183,0.5); margin-top: 0.8rem; }
+
+    /* GALLERY */
+    .gallery-section { padding: 2rem 2.5rem 6rem; max-width: 960px; margin: 0 auto; }
+    .poster-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.8rem; }
+    .poster-item {
+      position: relative; border-radius: 16px; overflow: hidden;
+      aspect-ratio: 3/4; cursor: pointer;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+      transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s;
+      border: 1px solid rgba(232,213,183,0.1);
+    }
+    .poster-item:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 24px 64px rgba(0,0,0,0.6); }
+    .poster-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s cubic-bezier(0.22,1,0.36,1); }
+    .poster-item:hover img { transform: scale(1.06); }
+    .poster-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(61,43,31,0.7) 0%, transparent 55%);
+      display: flex; align-items: flex-end; padding: 1.5rem;
+      opacity: 0; transition: opacity 0.35s;
+    }
+    .poster-item:hover .poster-overlay { opacity: 1; }
+    .poster-overlay-inner { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+    .poster-overlay span { color: var(--sand-light); font-size: 0.9rem; font-weight: 600; }
+    .poster-zoom-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--terra); border: none; color: #fff; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+    .poster-zoom-btn:hover { background: var(--terra-dark); }
+
+    /* LIGHTBOX */
+    #lightbox { display: none; opacity: 0; transition: opacity 0.3s; position: fixed; inset: 0; z-index: 1000; background: rgba(20,10,5,0.95); backdrop-filter: blur(12px); align-items: center; justify-content: center; }
+    #lightbox.open { opacity: 1; }
+    .lb-wrap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1.2rem; animation: lbIn 0.35s cubic-bezier(0.22,1,0.36,1); }
+    @keyframes lbIn { from { opacity:0; transform:scale(0.92); } to { opacity:1; transform:scale(1); } }
+    .lb-close { position: absolute; top: -3.5rem; right: 0; background: rgba(232,213,183,0.1); border: 1px solid rgba(232,213,183,0.2); color: var(--sand); width: 40px; height: 40px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+    .lb-close:hover { background: var(--terra); border-color: var(--terra); }
+    .lb-nav-row { display: flex; align-items: center; gap: 1.2rem; }
+    .lb-nav { background: rgba(232,213,183,0.1); border: 1px solid rgba(232,213,183,0.2); color: var(--sand); width: 48px; height: 48px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+    .lb-nav:hover { background: var(--terra); border-color: var(--terra); }
+    #lbImg { max-width: 72vw; max-height: 76vh; border-radius: 12px; object-fit: contain; box-shadow: 0 24px 80px rgba(0,0,0,0.7); transition: opacity 0.22s; }
+    .lb-dots { display: flex; gap: 0.5rem; }
+    .lb-counter { color: rgba(232,213,183,0.4); font-size: 0.82rem; }
+
+    footer { background: #1e0f08; color: rgba(232,213,183,0.3); text-align: center; padding: 2rem; font-size: 0.82rem; }
+    footer strong { color: var(--terra-light); font-weight: 500; }
+
+    @media (max-width: 640px) {
+      nav { padding: 0 1.2rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .poster-grid { grid-template-columns: 1fr; }
+      #lbImg { max-width: 90vw; }
+      .lb-nav { width: 40px; height: 40px; font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+<nav id="mainNav">
+  <a class="nav-brand" href="index.html">Iberian <span>Dream</span></a>
+  <div class="nav-links">
+    <a href="index.html">ไฮไลต์</a>
+    <a href="itinerary.html">โปรแกรมทัวร์</a>
+    <a href="poster.html" class="active">โปสเตอร์</a>
+    <a href="about.html">เกี่ยวกับเรา</a>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="เมนู"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="closeMobileMenu()">ไฮไลต์</a>
+  <a href="itinerary.html" onclick="closeMobileMenu()">โปรแกรมทัวร์</a>
+  <a href="poster.html" class="active" onclick="closeMobileMenu()">โปสเตอร์</a>
+  <a href="about.html" onclick="closeMobileMenu()">เกี่ยวกับเรา</a>
+</div>
+
+<div class="page-hero">
+  <p class="eyebrow">Gallery</p>
+  <h1>โปสเตอร์<em>ทริป</em></h1>
+  <p>คลิกที่ภาพเพื่อดูขนาดเต็ม</p>
+</div>
+
+<div class="gallery-section">
+  <div class="poster-grid" id="posterGrid"></div>
+</div>
+
+<div id="lightbox">
+  <div class="lb-wrap">
+    <button class="lb-close" onclick="closeLightbox()">✕</button>
+    <div class="lb-nav-row">
+      <button class="lb-nav" onclick="prevPoster()">‹</button>
+      <img id="lbImg" src="" alt="Poster" />
+      <button class="lb-nav" onclick="nextPoster()">›</button>
+    </div>
+    <div class="lb-dots" id="lbDots"></div>
+    <p class="lb-counter" id="lbCounter"></p>
+  </div>
+</div>
+
+<footer>&copy; 2026 <strong>Iberian Dream</strong> Tour &nbsp;·&nbsp; Soulscape Explorer &nbsp;·&nbsp; All rights reserved.</footer>
+
+<script>
+var posters = [
+  { src: 'https://iberiandream.netlify.app/1.png', label: 'โปสเตอร์ทริป 1' },
+  { src: 'https://iberiandream.netlify.app/2.png', label: 'โปสเตอร์ทริป 2' }
+];
+var current = 0;
+
+var grid = document.getElementById('posterGrid');
+posters.forEach(function(p, i) {
+  var item = document.createElement('div');
+  item.className = 'poster-item';
+  item.innerHTML = '<img src="'+p.src+'" alt="'+p.label+'" loading="lazy" /><div class="poster-overlay"><div class="poster-overlay-inner"><span>'+p.label+'</span><button class="poster-zoom-btn">⤢</button></div></div>';
+  item.onclick = function() { openLightbox(i); };
+  grid.appendChild(item);
+});
+
+function openLightbox(i) {
+  current = i; updateLb();
+  var lb = document.getElementById('lightbox');
+  lb.style.display = 'flex'; requestAnimationFrame(function() { lb.classList.add('open'); });
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  var lb = document.getElementById('lightbox');
+  lb.classList.remove('open'); setTimeout(function() { lb.style.display = 'none'; }, 300);
+  document.body.style.overflow = '';
+}
+function updateLb() {
+  var img = document.getElementById('lbImg');
+  img.style.opacity = '0';
+  setTimeout(function() { img.src = posters[current].src; img.style.opacity = '1'; }, 150);
+  document.getElementById('lbCounter').textContent = (current+1) + ' / ' + posters.length;
+  var dots = document.getElementById('lbDots'); dots.innerHTML = '';
+  posters.forEach(function(_, i) {
+    var d = document.createElement('div');
+    d.style.cssText = 'width:8px;height:8px;border-radius:50%;cursor:pointer;transition:all 0.2s;background:'+(i===current?'#b5651d':'rgba(232,213,183,0.3)')+';transform:'+(i===current?'scale(1.3)':'scale(1)');
+    d.onclick = function() { current = i; updateLb(); };
+    dots.appendChild(d);
+  });
+}
+function prevPoster() { current = (current - 1 + posters.length) % posters.length; updateLb(); }
+function nextPoster() { current = (current + 1) % posters.length; updateLb(); }
+document.getElementById('lightbox').addEventListener('click', function(e) { if(e.target===this) closeLightbox(); });
+document.addEventListener('keydown', function(e) {
+  if(document.getElementById('lightbox').classList.contains('open')) {
+    if(e.key==='ArrowRight') nextPoster();
+    if(e.key==='ArrowLeft') prevPoster();
+    if(e.key==='Escape') closeLightbox();
+  }
+});
+
+var nav = document.getElementById('mainNav');
+window.addEventListener('scroll', function() { nav.classList.toggle('scrolled', window.scrollY > 40); });
+function toggleMenu() { var m=document.getElementById('mobileMenu'),b=document.getElementById('hamburger'); m.classList.toggle('open'); b.classList.toggle('open'); }
+function closeMobileMenu() { document.getElementById('mobileMenu').classList.remove('open'); document.getElementById('hamburger').classList.remove('open'); }
+document.addEventListener('click', function(e) { var m=document.getElementById('mobileMenu'),b=document.getElementById('hamburger'); if(!m.contains(e.target)&&!b.contains(e.target)){m.classList.remove('open');b.classList.remove('open');} });
+</script>
+</body>
+</html>
